@@ -9,6 +9,12 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;scroll-padding-top:76px}
+  /* Cross-document View Transitions: a smooth cross-fade between same-origin page loads. Pure CSS,
+     unsupported browsers (Firefox/Tor) do an instant navigation. Scoped to the motion-welcome
+     block so reduced-motion users get the instant swap. Byte-shape matches the sibling sites. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+  }
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
     line-height:1.55;-webkit-font-smoothing:antialiased}
   a{color:inherit}

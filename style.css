@@ -420,3 +420,11 @@ footer .fshare .sh-msg{color:var(--safe);font-family:var(--mono);font-size:.8rem
   .btn:hover,.pcard:hover{transform:none}
   .pcard{transition:none}
 }
+
+/* Cross-document View Transitions: a smooth cross-fade between same-origin page loads. Pure CSS
+   (no JS, no CSP change); browsers without support (Firefox/Tor Browser) do an instant navigation.
+   Opted in ONLY inside this motion-welcome block, so reduced-motion users (and the reduced default)
+   get the instant swap. Byte-shape matches the wikis + sibling sites. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
