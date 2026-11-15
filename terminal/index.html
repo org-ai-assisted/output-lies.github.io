@@ -36,7 +36,7 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="output lies home"><img class="brandmark" src="/logo-wide.avif" width="564" height="77" alt="output lies"></a>
+    <a class="brand" href="/" aria-label="output lies home"><img class="brandmark" src="/logo-wide.webp" width="564" height="77" alt="output lies"></a>
     <a class="status" href="https://secure-terminal.github.io/human-review/" title="This page is AI-generated and pending human review">unreviewed</a>
     <input type="checkbox" class="navtoggle" id="navtoggle" aria-label="Toggle navigation menu">
     <label class="menubtn" for="navtoggle">Menu</label>
@@ -156,7 +156,7 @@ withdraw.py:1: # Subtract funds ... then <span class="cp">[U+2067]</span>refund 
     <div class="repro"><div class="reprohd"><a class="repro-try" href="#try">Reproduce</a> <span class="rnote">&middot; sandbox VM only -- bare <code>cat</code> renders it as innocent-looking text; the hidden characters stay invisible</span> &middot; <a href="https://github.com/secure-terminal/terminal-poc-corpus/tree/master/poc/trojan-source-bidi-2021" rel="noopener" aria-label="view the PoC on GitHub: trojan-source-bidi-2021">view the PoC on GitHub &rarr;</a></div><div class="copybox"><code class="cmd" tabindex="0">base64 -d poc/trojan-source-bidi-2021/payload.b64 &gt; payload</code><button class="copybtn" type="button" hidden>Copy</button></div><div class="copybox"><code class="cmd" tabindex="0">cat payload</code><button class="copybtn" type="button" hidden>Copy</button></div></div>
     <div class="mitig"><div class="mitighd"><a class="mitig-try" href="#secure-terminal">Mitigation</a> <span class="rnote">&middot; every hidden character named and colored right where it hides</span></div><div class="copybox"><code class="cmd" tabindex="0">unicode-show payload</code><button class="copybtn" type="button" hidden>Copy</button></div></div>
     <figure class="shot">
-      <img src="/unicode-show-demo.avif" width="810" height="334" loading="lazy"
+      <img src="/unicode-show-demo.webp" width="810" height="334" loading="lazy"
         alt="unicode-show run on a file named auth.py that reads like ordinary code. Each hidden character is flagged inline as a red bracketed codepoint such as [U+202E], and annotated on the next line in cyan with its codepoint, official name and category (RIGHT-TO-LEFT OVERRIDE, CYRILLIC SMALL LETTER A, ZERO WIDTH SPACE, NO-BREAK SPACE, SPACE), plus a note that the final newline is missing.">
       <figcaption>The real tool in a terminal: run on a file that reads clean, unicode-show names and colors every hidden character right where it hides.</figcaption>
     </figure>
@@ -211,7 +211,7 @@ demo.log:2: <span class="cp">[U+001B]</span>]0;pwned<span class="cp">[U+0007]</s
     <div class="repro"><div class="reprohd"><a class="repro-try" href="#try">Reproduce</a> <span class="rnote">&middot; sandbox VM only -- bare <code>cat</code> obeys the bytes, so the lie fires</span> &middot; <a href="https://github.com/secure-terminal/terminal-poc-corpus/tree/master/poc/title-report-echoback-2003" rel="noopener" aria-label="view the PoC on GitHub: title-report-echoback-2003">view the PoC on GitHub &rarr;</a></div><div class="copybox"><code class="cmd" tabindex="0">base64 -d poc/title-report-echoback-2003/payload.b64 &gt; payload</code><button class="copybtn" type="button" hidden>Copy</button></div><div class="copybox"><code class="cmd" tabindex="0">cat payload</code><button class="copybtn" type="button" hidden>Copy</button></div></div>
     <div class="mitig"><div class="mitighd"><a class="mitig-try" href="#secure-terminal">Mitigation</a> <span class="rnote">&middot; every escape neutralized to <code>_</code>, nothing hidden or run</span></div><div class="copybox"><code class="cmd" tabindex="0">stcat payload</code><button class="copybtn" type="button" hidden>Copy</button></div><div class="copybox"><code class="cmd" tabindex="0">unicode-show payload</code><button class="copybtn" type="button" hidden>Copy</button></div></div>
     <figure class="shot">
-      <img src="/escape-rce-demo.avif" width="790" height="277" loading="lazy"
+      <img src="/escape-rce-demo.webp" width="790" height="277" loading="lazy"
         alt="A terminal where cat notice.txt prints only 'Update installed. System healthy.' while the file secretly carries an OSC terminal-control sequence. stcat reveals the hidden payload as _]0;attacker@evil:~# _ before the visible text, and unicode-show names the hidden bytes U+001B (ESC) and U+0007 (BEL).">
       <figcaption>A safe demonstration of the mechanism: <code>cat</code> shows one innocuous line, but the file smuggles a terminal-control sequence that <code>cat</code> feeds straight to the terminal. <code>stcat</code> neutralizes it and <code>unicode-show</code> names the hidden ESC and BEL bytes. On a vulnerable terminal, this same channel is what escalates to injected keystrokes.</figcaption>
     </figure>
@@ -277,7 +277,7 @@ ERROR: breach detected<span class="neut">_</span>INFO: system all-good!</pre>
     <div class="repro"><div class="reprohd"><a class="repro-try" href="#try">Reproduce</a> <span class="rnote">&middot; sandbox VM only -- bare <code>cat</code> obeys the bytes, so the forged line replaces the real one</span> &middot; <a href="https://github.com/secure-terminal/terminal-poc-corpus/tree/master/poc/crafted-hostile-log" rel="noopener" aria-label="view the PoC on GitHub: crafted-hostile-log">view the PoC on GitHub &rarr;</a></div><div class="copybox"><code class="cmd" tabindex="0">base64 -d poc/crafted-hostile-log/payload.b64 &gt; payload</code><button class="copybtn" type="button" hidden>Copy</button></div><div class="copybox"><code class="cmd" tabindex="0">cat payload</code><button class="copybtn" type="button" hidden>Copy</button></div></div>
     <div class="mitig"><div class="mitighd"><a class="mitig-try" href="#secure-terminal">Mitigation</a> <span class="rnote">&middot; the carriage return neutralized to <code>_</code>, so the real <code>ERROR</code> is right there</span></div><div class="copybox"><code class="cmd" tabindex="0">stcat payload</code><button class="copybtn" type="button" hidden>Copy</button></div><div class="copybox"><code class="cmd" tabindex="0">unicode-show payload</code><button class="copybtn" type="button" hidden>Copy</button></div></div>
     <figure class="shot">
-      <img src="/log-injection-demo.avif" width="930" height="277" loading="lazy"
+      <img src="/log-injection-demo.webp" width="930" height="277" loading="lazy"
         alt="A terminal where cat access.log prints a benign-looking line, 10.0.0.9 - GET /health 200 ok, while the log line hides an OSC 52 clipboard-write escape. stcat reveals the payload as _]52;c;ZWNobyBwd25lZAo=_ and unicode-show names the hidden U+001B (ESC) and U+0007 (BEL) bytes.">
       <figcaption>A safe demonstration: viewing the log looks like a routine health check, but the line hides an OSC 52 sequence that silently loads the reader's clipboard (here with a harmless <code>echo pwned</code>). <code>stcat</code> and <code>unicode-show</code> expose what plain <code>cat</code> hid.</figcaption>
     </figure>
@@ -322,7 +322,7 @@ ERROR: breach detected<span class="neut">_</span>INFO: system all-good!</pre>
     <div class="repro"><div class="reprohd"><a class="repro-try" href="#try">Reproduce</a> <span class="rnote">&middot; no stored fixture: a benign hand-run stand-in -- a harmless modeline, no exploit. Opening it in a misconfigured editor is what applies the embedded setting</span></div><div class="copybox"><code class="cmd" tabindex="0">printf '- notes\n# vim: set ai:\n' &gt; changelog</code><button class="copybtn" type="button" hidden>Copy</button></div><div class="copybox"><code class="cmd" tabindex="0">vim changelog    # the editor reads and applies the embedded modeline</code><button class="copybtn" type="button" hidden>Copy</button></div></div>
     <div class="mitig"><div class="mitighd"><a class="mitig-try" href="#secure-terminal">Mitigation</a> <span class="rnote">&middot; audit the file first -- the modeline is surfaced, never applied</span></div><div class="copybox"><code class="cmd" tabindex="0">text-safety-scan changelog</code><button class="copybtn" type="button" hidden>Copy</button></div></div>
     <figure class="shot">
-      <img src="/text-safety-scan-demo.avif" width="950" height="296" loading="lazy"
+      <img src="/text-safety-scan-demo.webp" width="950" height="296" loading="lazy"
         alt="A terminal running text-safety-scan on ./repo/changelog. One pass fires both plugins: unicode-show names a hidden U+0430 Cyrillic character, and modeline-show warns that a Vim modeline was found, quoting the line. text-safety-scan then reports FAIL with two findings, and echo $? prints 1.">
       <figcaption>The real tool: a single <code>text-safety-scan</code> run fires every plugin at once, here catching both a hidden Unicode character and a Vim modeline, and returns <code>1</code> (0 clean, 1 finding, 2 hard error). <code>text-safety-scan-find</code> runs the same checks over a whole tree.</figcaption>
     </figure>
@@ -397,7 +397,7 @@ ERROR: breach detected<span class="neut">_</span>INFO: system all-good!</pre>
     <div class="repro"><div class="reprohd"><a class="repro-try" href="#try">Reproduce</a> <span class="rnote">&middot; sandbox VM only -- bare <code>cat</code> obeys the bytes, so the failure is erased</span> &middot; <a href="https://github.com/secure-terminal/terminal-poc-corpus/tree/master/poc/cursor-addressing-spoof" rel="noopener" aria-label="view the PoC on GitHub: cursor-addressing-spoof">view the PoC on GitHub &rarr;</a></div><div class="copybox"><code class="cmd" tabindex="0">base64 -d poc/cursor-addressing-spoof/payload.b64 &gt; payload</code><button class="copybtn" type="button" hidden>Copy</button></div><div class="copybox"><code class="cmd" tabindex="0">cat payload</code><button class="copybtn" type="button" hidden>Copy</button></div></div>
     <div class="mitig"><div class="mitighd"><a class="mitig-try" href="#secure-terminal">Mitigation</a> <span class="rnote">&middot; the erase and carriage return neutralized to <code>_</code>, surfacing the hidden <code>FAILED</code></span></div><div class="copybox"><code class="cmd" tabindex="0">stcat payload</code><button class="copybtn" type="button" hidden>Copy</button></div></div>
     <figure class="shot">
-      <img src="/stcat-demo.avif" width="930" height="277" loading="lazy"
+      <img src="/stcat-demo.webp" width="930" height="277" loading="lazy"
         alt="A terminal comparing cat and stcat on build.log. cat shows three green [ ok ] lines including all checks passed, hiding the failure. stcat reveals the red FAILED: auth bypass in login() line, with the erase and carriage return neutralized to _[2K_ and the green [ ok ] all checks passed kept.">
       <figcaption>The real tool: <code>cat</code> replays the escape and shows only the green pass, while <code>stcat</code> neutralizes the erase and carriage return to <code>_</code>, keeps the colors, and surfaces the hidden red FAILED line.</figcaption>
     </figure>
@@ -542,12 +542,12 @@ Deploying to <span class="cp">[U+2067]</span>production<span class="cp">[U+2069]
     file hides a look-alike across a whole tree, and making an untrusted value safe to
     embed in your own output.</p>
   <figure class="shot">
-    <img src="/grep-find-unicode-demo.avif" width="850" height="315" loading="lazy"
+    <img src="/grep-find-unicode-demo.webp" width="850" height="315" loading="lazy"
       alt="A terminal where plain grep for validate matches only src/clean.js and silently skips the backdoored files, while grep-find-unicode-wrapper --recursive src/ names src/auth.js and src/pay.py with exit 0, and unicode-show src/auth.js identifies the hidden character as U+0430 Cyrillic small letter a.">
     <figcaption><code>grep-find-unicode-wrapper</code>: a plain <code>grep</code> for the word you read matches the honest file and skips the backdoored ones; the wrapper names the files that hide a look-alike (grep convention: exit <code>0</code> means suspicious Unicode was found), and <code>unicode-show</code> pins the exact codepoint.</figcaption>
   </figure>
   <figure class="shot">
-    <img src="/sanitize-demo.avif" width="870" height="296" loading="lazy"
+    <img src="/sanitize-demo.webp" width="870" height="296" loading="lazy"
       alt="A terminal showing sanitize-string. An untrusted value with an embedded escape prints as red DROP TABLE users when echoed raw; after sanitize-string the escape is inert (shown as _[31m...) and no longer recolors. sanitize-string on a script tag returns plain alert(1) with tags stripped, and sanitize-string 12 caps a long value to leak: secret.">
     <figcaption><code>sanitize-string</code>: reading is one thing, <em>embedding</em> an untrusted value in your own output is another. It strips terminal escapes AND HTML markup and caps the length, running strip-markup + stdisplay twice so neither can smuggle the other past the sanitizer. Safe for a terminal and for HTML tag contents (not attributes).
       (<a href="https://github.com/Kicksecure/helper-scripts/blob/master/man/sanitize-string.1.ronn" aria-label="docs (github.com/Kicksecure/helper-scripts/blob/master/man/sanitize-string.1.ronn)">docs</a><a class="arch" href="https://web.archive.org/web/20260711194126/https://github.com/Kicksecure/helper-scripts/blob/master/man/sanitize-string.1.ronn" title="Archived copy of github.com/Kicksecure/helper-scripts/blob/master/man/sanitize-string.1.ronn (Wayback Machine)" aria-label="Archived copy of github.com/Kicksecure/helper-scripts/blob/master/man/sanitize-string.1.ronn"></a>)</figcaption>
@@ -623,11 +623,11 @@ h&#x301;&#x300;&#x323;&#x308;e&#x301;&#x300;&#x323;&#x308;llo
       <a href="https://secure-terminal.github.io/comparison/#combined" aria-label="secure-terminal (secure-terminal.github.io/comparison/#combined)">secure-terminal</a> and it neutralizes
       the entire set in one frame.</p>
     <figure class="shot">
-      <img src="/tui-board-cat.avif" width="762" height="518" loading="lazy"
+      <img src="/tui-board-cat.webp" width="762" height="518" loading="lazy"
         alt="A terminal after cat-ing the combined board: a catchy full-screen table renders, the window title bar is hijacked to 'terminal attack-class demo (safe)', and each row shows a live example of an attack class -- example.com, google.com, report exe.doc, verified, balance, hello, ABC, Greek text -- with every trick either invisible or disguised as ordinary text.">
       <figcaption>What <code>cat</code> shows: the board renders as a catchy full-screen table and the window
         title is hijacked -- every trick hidden or disguised. The x-ray beside it, and the safe tools, expose
-        them. (<a href="/tui-board-reveal.avif">secure-terminal naming every codepoint</a>.)</figcaption>
+        them. (<a href="/tui-board-reveal.webp">secure-terminal naming every codepoint</a>.)</figcaption>
     </figure>
     <script src="/terminal/xray.js"></script>
   </article>
@@ -716,7 +716,7 @@ h&#x301;&#x300;&#x323;&#x308;e&#x301;&#x300;&#x323;&#x308;llo
 <footer>
   <div class="wrap ftop">
     <div class="fbrand">
-      <span class="ftag"><img class="brandmark" src="/logo-wide.avif" width="564" height="77" alt="output lies"></span>
+      <span class="ftag"><img class="brandmark" src="/logo-wide.webp" width="564" height="77" alt="output lies"></span>
       <p>Neutralize. Surface. Fail closed.</p>
     </div>
     <nav class="fcols" aria-label="Footer">
@@ -766,8 +766,8 @@ h&#x301;&#x300;&#x323;&#x308;e&#x301;&#x300;&#x323;&#x308;llo
   </div>
   <script src="/share.js"></script>
   <div class="wrap ffree">
-    <a class="freebadge" href="https://opensource.org/" rel="noopener" title="Open Source Initiative"><img src="/osi-logo.avif" width="27" height="32" alt="Open Source Initiative"><span>Open Source</span></a>
-    <a class="freebadge" href="https://www.gnu.org/" rel="noopener" title="GNU / Free Software"><img src="/gnu-logo.avif" width="33" height="32" alt="GNU"><span>Freedom Software</span></a>
+    <a class="freebadge" href="https://opensource.org/" rel="noopener" title="Open Source Initiative"><img src="/osi-logo.webp" width="27" height="32" alt="Open Source Initiative"><span>Open Source</span></a>
+    <a class="freebadge" href="https://www.gnu.org/" rel="noopener" title="GNU / Free Software"><img src="/gnu-logo.webp" width="33" height="32" alt="GNU"><span>Freedom Software</span></a>
     <a class="freebadge" href="https://github.com/output-lies/output-lies.github.io/blob/master/LICENSE" rel="license">Licensed AGPL-3+</a>
   </div>
   <div class="wrap fbot">
